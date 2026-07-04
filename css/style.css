@@ -1,0 +1,168 @@
+:root {
+  --bg: #1e1f26;
+  --panel: #2a2c38;
+  --border: #3d3f4d;
+  --text: #e8e8f0;
+  --accent: #6ea8fe;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+.subtitle { margin: 0; color: #a8a9b8; font-size: 0.9rem; }
+
+main {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 320px;
+  gap: 16px;
+  padding: 16px;
+  height: calc(100vh - 90px);
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  #viewer-panel { height: 60vh; }
+}
+
+section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+h2 { font-size: 1rem; margin: 0 0 8px; }
+.hint { font-size: 0.8rem; color: #a8a9b8; line-height: 1.4; }
+
+#palette {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  background: #20212b;
+}
+
+.swatch.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+
+.swatch-color {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.swatch-label { font-size: 0.78rem; flex: 1; }
+
+.swatch input[type="color"] {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.button-row { display: flex; gap: 8px; margin-top: 8px; }
+
+button {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #343648;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+button:hover { background: #40425a; }
+#btn-solve { background: var(--accent); color: #10131a; font-weight: 600; }
+#btn-solve:hover { background: #86bafe; }
+
+#viewer-panel { padding: 0; overflow: hidden; position: relative; }
+#cube-container { width: 100%; height: 100%; }
+
+.view-reset-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  flex: none;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  /* backdrop-filter는 아래 WebGL 캔버스가 계속 다시 그려질 때마다 매 프레임
+     블러를 재계산해야 해서 실제로 버벅임의 원인이 될 수 있어 뺐다. 대신
+     불투명도를 살짝 올려 배경이 뭐든 잘 구분되게 함. */
+  background: rgba(32, 33, 43, 0.92);
+}
+
+.view-reset-btn:hover { background: rgba(64, 66, 90, 0.95); }
+
+#output {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+#status-line { min-height: 1.2em; }
+#status-line.error { color: #ff8a8a; }
+#status-line.ok { color: #8affa0; }
+
+.step-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.step-nav button { flex: none; padding: 6px 10px; }
+
+.step-indicator {
+  flex: 1;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #a8a9b8;
+}
+
+.step-current {
+  min-height: 1.4em;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid #ffe400;
+  border-radius: 6px;
+  background: rgba(255, 228, 0, 0.08);
+  color: #ffe400;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.step-current:empty { display: none; }

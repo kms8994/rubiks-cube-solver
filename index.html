@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>3x3 큐브 풀이 도우미</title>
+<link rel="stylesheet" href="css/style.css" />
+
+<!--
+  Three.js를 CDN(jsdelivr)에서 "ES 모듈"로 바로 불러옵니다.
+  왜 Three.js인가: WebGL을 직접 다루지 않고도 3D 큐브 렌더링, 카메라 회전(OrbitControls),
+  클릭한 물체 판별(Raycaster) 같은 기능을 이미 구현된 형태로 제공해주는
+  가장 널리 쓰이는 3D 라이브러리라서 선택했습니다.
+  빌드 도구(webpack 등) 없이 importmap만으로 모듈을 그대로 불러올 수 있습니다.
+-->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <header>
+    <h1>3x3 큐브 풀이 도우미</h1>
+    <p class="subtitle">3D 큐브를 돌려가며 실제 큐브와 똑같이 색을 입력하면, 풀이 과정을 단계별로 알려줍니다.</p>
+  </header>
+
+  <main>
+    <section id="palette-panel">
+      <h2>1. 색상 팔레트</h2>
+      <p class="hint">스와치를 클릭해 "칠할 색"으로 선택하세요. 색상 옆 네모(<input type="color">)를 눌러 원하는 색으로 직접 바꿀 수도 있습니다.</p>
+      <div id="palette"></div>
+
+      <h2>2. 입력</h2>
+      <p class="hint">3D 큐브를 마우스로 드래그해 돌려보면서, 실제 큐브의 각 스티커 색과 똑같이 클릭해서 칠하세요. 가운데 칸(센터)은 면의 기준색이라 자동으로 고정되어 있습니다.</p>
+      <div class="button-row">
+        <button id="btn-reset">전체 초기화</button>
+        <button id="btn-scramble">랜덤 섞기</button>
+        <button id="btn-solve">풀이 시작</button>
+      </div>
+      <p id="status-line" class="hint"></p>
+    </section>
+
+    <section id="viewer-panel">
+      <div id="cube-container"></div>
+      <button id="btn-reset-view" class="view-reset-btn" title="처음 보던 각도로 되돌리기">⟲ 시점 정렬</button>
+    </section>
+
+    <section id="output-panel">
+      <h2>3. 풀이 과정 (단계별)</h2>
+      <p class="hint">"풀이 시작" 후 아래 버튼으로 한 수씩 넘기면, 지금 돌려야 할 면이 3D 큐브 위에 노란 테두리 + 회전 방향 화살표로 표시됩니다. 큐브를 자유롭게 돌려봐도 표시는 그대로 유지되니, 실제 큐브에서 같은 면을 찾아 화살표 방향대로 돌리면 됩니다.</p>
+      <div id="step-nav" class="step-nav" hidden>
+        <button id="btn-prev-step">◀ 이전</button>
+        <span id="step-indicator" class="step-indicator"></span>
+        <button id="btn-next-step">다음 ▶</button>
+      </div>
+      <p id="step-current" class="step-current"></p>
+      <pre id="output">아직 풀이를 시작하지 않았습니다.</pre>
+    </section>
+  </main>
+
+  <!--
+    cubejs 라이브러리(전역 스크립트 방식)를 먼저 로드합니다.
+    module 스크립트(js/main.js)보다 먼저 실행되어야 전역 Cube 객체를
+    main.js에서 바로 사용할 수 있습니다. (자세한 이유는 vendor/cubejs/cube.js 상단 주석 참고)
+  -->
+  <script src="vendor/cubejs/cube.js"></script>
+  <script src="vendor/cubejs/solve.js"></script>
+  <script src="vendor/cubejs/async.js"></script>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
